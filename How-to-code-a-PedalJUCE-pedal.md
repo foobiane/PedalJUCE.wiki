@@ -4,7 +4,7 @@ When creating PedalJUCE, one of my primary motivations was to abstract away much
 
 ## The Pedal class
 
-All pedals in PedalJUCE are intended to be derived from the Pedal class (found in Source/Pedal.h). It provides a base pedal implementation that extends juce::Component (providing the visual layer) and juce::AudioProcessor (providing the audio manipulation layer). Many of the pure virtual methods from juce::AudioProcessor are overridden and left unused, since they don't really add anything. This trims away a lot of useless boilerplate. Pedal.h also handles all of the logic needed for connecting pedals.
+All pedals in PedalJUCE are intended to be derived from the Pedal class (found in Source/Pedal.h). It provides a base pedal implementation that extends `juce::Component` (providing the visual layer) and `juce::AudioProcessor` (providing the audio manipulation layer). Many of the pure virtual methods from juce::AudioProcessor are overridden and left unused, since they don't really add anything. This trims away a lot of useless boilerplate. Pedal.h also handles all of the logic needed for connecting pedals.
 
 ## Necessary boilerplate
 
@@ -14,7 +14,7 @@ The following steps are necessary for custom pedals to work properly in PedalJUC
 
 - Pedal implementations are declared *and* defined in their own header file (.h extension).
 - All custom pedals should be put in Pedals/Custom. You can house the .h file and any resources in a subdirectory if you would like.
-- Each implementation must contain a class that extends Pedal *and* matches the name of the file.
+- Each implementation must contain a class that publicly extends Pedal *and* matches the name of the file itself.
 - You must fully reimplement the following methods in your pedal class:
   - `virtual void prepareToPlay(double sampleRate, int maximumExpectedSamplesPerBlock) override;`
     - This method saves the sample rate and block size for use in your DSP function. It also is a good place to do any necessary preprocessing.
