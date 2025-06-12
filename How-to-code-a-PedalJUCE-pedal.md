@@ -1,3 +1,5 @@
+## Introduction
+
 When creating PedalJUCE, one of my primary motivations was to abstract away much of JUCE's boilerplate, similar to the way [externals are created in Pure Data by Miller Puckette](https://github.com/pure-data/externals-howto). This design decision was made to allow better access to effect creation and manipulation, allowing for faster prototyping. The way we achieve this paradigm in PedalJUCE is outlined below.
 
 ## The Pedal class
@@ -39,3 +41,5 @@ For Mac users, this script should compile and run automatically before PedalJUCE
 In all cases, you must completely recompile PedalJUCE. This is annoying, but currently, a framework for reading pedal data at runtime has not been devised.
 
 ## An example: BuiltIn/GainStage/GainStage.h
+
+WIP
