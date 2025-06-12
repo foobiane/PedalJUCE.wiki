@@ -44,6 +44,8 @@ For Mac users, this script should compile and run automatically before PedalJUCE
 
 In all cases, you must completely recompile PedalJUCE. This is annoying, but currently, a framework for reading pedal data at runtime has not been devised. Luckily, Projucer makes this very easy, and it will handle all the annoying compilation stuff for you. In PedalJUCE.jucer, set your Exporter to your system's (i.e., XCode for Mac, Linux Makefile for Linux, and Visual Studio for Windows) and compile from there. 
 
+Because we used the script to generate our include file before recompilation, PedalJUCE should now detect any custom pedals you gave it using the constants we defined before. You can then see and add your pedal to the editor via the add pedal button towards the bottom of the screen.
+
 ## An example: BuiltIn/GainStage/GainStage.h
 
 WIP
