@@ -4,7 +4,7 @@ When creating PedalJUCE, one of my primary motivations was to abstract away much
 
 ## The Pedal class
 
-All pedals in PedalJUCE are intended to be derived from the Pedal class (found in Source/Pedal.h). It provides a base pedal implementation that extends `juce::Component` (providing the visual layer) and `juce::AudioProcessor` (providing the audio manipulation layer). Many of the pure virtual methods from juce::AudioProcessor are overridden and left unused, since they don't really add anything. This trims away a lot of useless boilerplate. Pedal.h also handles all of the logic needed for connecting pedals.
+All pedals in PedalJUCE are intended to be derived from the Pedal class (found in Source/Pedal.h). It provides a base pedal implementation that extends `juce::Component` (providing the visual layer) and `juce::AudioProcessor` (providing the audio manipulation layer). Many of the pure virtual methods from `juce::AudioProcessor` are overridden and left unused, since they don't really add anything. This trims away a lot of useless boilerplate. Pedal.h also handles all of the logic needed for connecting pedals.
 
 ## Necessary boilerplate
 
@@ -38,11 +38,11 @@ WIP
 
 ## Getting custom pedals into PedalJUCE
 
-To get our pedals into PedalJUCE, we use a script. This script (located at Pedals/IncludeScript/IncludeAll.c) runs before compilation, scanning all pedal files in Pedals/ and including them in a handy header file created at Source/PedalIncludes.h. This script also generates some useful constants in our code, including a vector of all imported pedal names labeled `PEDAL_TYPES` and a method for creating a pedal from a name labeled `getPedalFromName`. **You probably won't need these, but it's good to know for what is to follow.**
+To get our pedals into PedalJUCE, we use a script. This script (located at Pedals/IncludeScript/IncludeAll.c) runs before compilation, scanning all pedal files in Pedals/ and including them in a handy header file created at Source/PedalIncludes.h. This script also generates some useful constants in our code, including a vector of all imported pedal names labeled `PEDAL_TYPES` and a method for creating a pedal from a name labeled `getPedalFromName`. **You probably won't need these, but it's good to know for what's to follow.**
 
 For Mac users, this script should compile and run automatically before PedalJUCE compilation. Currently, Windows and Linux users must compile and run the script themselves before compiling PedalJUCE. You can use your system's included compiler (GCC for Linux, MSVC/clang for Windows) to do this.
 
-In all cases, you must completely recompile PedalJUCE. This is annoying, but currently, a framework for reading pedal data at runtime has not been devised.
+In all cases, you must completely recompile PedalJUCE. This is annoying, but currently, a framework for reading pedal data at runtime has not been devised. Luckily, Projucer makes this very easy, and it will handle all the annoying compilation stuff for you. In PedalJUCE.jucer, set your Exporter to your system's (i.e., XCode for Mac, Linux Makefile for Linux, and Visual Studio for Windows) and compile from there. 
 
 ## An example: BuiltIn/GainStage/GainStage.h
 
