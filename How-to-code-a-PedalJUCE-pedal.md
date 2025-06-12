@@ -32,6 +32,10 @@ The following steps are necessary for custom pedals to work properly in PedalJUC
   - `int numInputChannels;`
     - If your effect has multiple input channels, redefine this as a private member. By default it is set to 1.
 
+## Useful things in the Pedal class
+
+WIP
+
 ## Getting custom pedals into PedalJUCE
 
 To get our pedals into PedalJUCE, we use a script. This script (located at Pedals/IncludeScript/IncludeAll.c) runs before compilation, scanning all pedal files in Pedals/ and including them in a handy header file created at Source/PedalIncludes.h. This script also generates some useful constants in our code, including a vector of all imported pedal names labeled `PEDAL_TYPES` and a method for creating a pedal from a name labeled `getPedalFromName`. **You probably won't need these, but it's good to know for what is to follow.**
