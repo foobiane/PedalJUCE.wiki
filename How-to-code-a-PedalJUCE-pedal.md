@@ -38,6 +38,8 @@ WIP
 
 ## Getting custom pedals into PedalJUCE
 
+*For a simpler explanation, please use [this guide](https://github.com/foobiane/PedalJUCE/wiki/Building-PedalJUCE) to build PedalJUCE after adding a new pedal.*
+
 To get our pedals into PedalJUCE, we use a script. This script (located at Pedals/IncludeScript/IncludeAll.c) runs before compilation, scanning all pedal files in Pedals/ and including them in a handy header file created at Source/PedalIncludes.h. This script also generates some useful constants in our code, including a vector of all imported pedal names labeled `PEDAL_TYPES` and a method for creating a pedal from a name labeled `getPedalFromName`. **You probably won't need these, but it's good to know for what's to follow.**
 
 For Mac users, this script should compile and run automatically before PedalJUCE compilation. Currently, Windows and Linux users must compile and run the script themselves before compiling PedalJUCE. You can use your system's included compiler (GCC for Linux, MSVC/clang for Windows) to do this.
