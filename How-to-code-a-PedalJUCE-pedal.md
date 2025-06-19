@@ -16,13 +16,13 @@ The following steps are necessary for custom pedals to work properly in PedalJUC
 - All custom pedals should be put in Pedals/Custom. You can house the .h file and any resources in a subdirectory if you would like.
 - Each implementation must contain a class that publicly extends Pedal *and* matches the name of the file itself.
 - You must fully reimplement the following methods in your pedal class:
-  - `virtual void prepareToPlay(double sampleRate, int maximumExpectedSamplesPerBlock) override;`
-    - This method saves the sample rate and block size for use in your DSP function. It also is a good place to do any necessary preprocessing.
   - `virtual void processBlock(juce::AudioBuffer<float> &buffer, juce::MidiBuffer &midiMessages) override;`
     - This method takes a block of samples (and/or MIDI messages) and modifies them. This is where you create the effect.
   - `virtual void paint(juce::Graphics& g) override;`
     - This is where you draw your pedal to the screen.
 - You are *encouraged* to reimplement the following methods and fields:
+  - `virtual void prepareToPlay(double sampleRate, int maximumExpectedSamplesPerBlock) override;`
+    - This method saves the sample rate and block size for use in your DSP function. It also is a good place to do any necessary preprocessing.
   - `virtual bool acceptsMidi() const override;`
     - Override this if your pedal accepts MIDI. It is set to false by default.
   - `virtual bool producesMidi() const override;`
